@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tennis Ladder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Tennis Ladder</h1>
+        <p>Track participants and log match results. No login required.</p>
+      </header>
+
+      <section class="card">
+        <h2>Add Participant</h2>
+        <form id="participant-form" class="row">
+          <input id="participant-name" type="text" placeholder="Player name" maxlength="40" required />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="participants-list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Log Match Result</h2>
+        <form id="match-form" class="grid">
+          <label>
+            Winner
+            <select id="winner" required>
+              <option value="">Select winner</option>
+            </select>
+          </label>
+          <label>
+            Loser
+            <select id="loser" required>
+              <option value="">Select loser</option>
+            </select>
+          </label>
+          <label>
+            Score
+            <input id="score" type="text" placeholder="e.g. 6-4, 7-5" maxlength="40" required />
+          </label>
+          <button type="submit">Save Result</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Ladder Standings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>W</th>
+                <th>L</th>
+                <th>Win %</th>
+              </tr>
+            </thead>
+            <tbody id="standings-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Match History</h2>
+        <ul id="matches-list" class="list"></ul>
+      </section>
+
+      <p id="message" aria-live="polite"></p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
